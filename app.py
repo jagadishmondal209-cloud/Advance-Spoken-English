@@ -5,11 +5,11 @@ import io
 import json
 
 # পেজ কনফিগারেশন
-st.set_page_config(page_title="AI Spoken English Tutor", page_icon="logo.png", layout="centered")
+st.set_page_config(page_title="AI Spoken English Tutor", page_icon="logo.jpg", layout="centered")
 
 col_logo, col_title = st.columns([1, 4])
 with col_logo:
-    st.image("logo.png", width=90)
+    st.image("logo.jpg", width=90)
 with col_title:
     st.title("AI Spoken English Master")
     st.caption("আপনার ব্যক্তিগত ইংরেজি শেখার স্মার্ট সহকারী")
