@@ -3,18 +3,23 @@ import google.generativeai as genai
 from gtts import gTTS
 import io
 import json
+import os
 
-# পেজ কনফিগারেশন
-st.set_page_config(page_title="AI Spoken English Tutor", page_icon="logo.jpg", layout="centered")
+# পেজ কনফিগারেশন (এটিই মোবাইল ইনস্টল আইকন হিসেবে কাজ করবে)
+st.set_page_config(
+    page_title="AI Spoken English Master", 
+    page_icon="logo.jpg" if os.path.exists("logo.jpg") else "🗣️", 
+    layout="centered"
+)
 
+# লোগো এবং টাইটেল প্রদর্শন
 col_logo, col_title = st.columns([1, 4])
 with col_logo:
-    st.image("logo.jpg", width=90)
+    if os.path.exists("logo.jpg"):
+        st.image("logo.jpg", width=90)
 with col_title:
     st.title("AI Spoken English Master")
     st.caption("আপনার ব্যক্তিগত ইংরেজি শেখার স্মার্ট সহকারী")
-
-st.caption("আপনার ব্যক্তিগত ইংরেজি শেখার স্মার্ট সহকারী")
 
 # Streamlit Secrets থেকে স্থায়ীভাবে API Key লোড করা
 api_key = st.secrets.get("GEMINI_API_KEY", "")
@@ -67,11 +72,10 @@ tab1, tab2, tab3, tab4 = st.tabs([
     "📝 আনলিমিটেড কুইজ"
 ])
 
-# --- ট্যাব ১: প্রতিদিনের ইংরেজি বাক্য (AI জেনারেটরসহ) ---
+# --- ট্যাব ১: প্রতিদিনের ইংরেজি বাক্য ---
 with tab1:
     st.subheader("প্রতিদিনের ব্যবহৃত ইংরেজি বাক্য ও বাংলা অর্থ")
     
-    # ডিফল্ট বাক্য সেট করা
     if "sentences_list" not in st.session_state:
         st.session_state.sentences_list = [
             {"en": "How is everything going?", "bn": "সবকিছু কেমন চলছে?"},
@@ -114,8 +118,6 @@ with tab1:
 # --- ট্যাব ২: ভয়েস প্র্যাকটিস (Speaking) ---
 with tab2:
     st.subheader("🎤 কথা বলে উচ্চারণ চেক করুন")
-    
-    # ট্যাব ১-এর বর্তমান বাক্যগুলোই এখানে প্র্যাকটিসের জন্য চলে আসবে
     practice_options = [s["en"] for s in st.session_state.sentences_list]
     target_sentence = st.selectbox("প্র্যাকটিস করার জন্য একটি বাক্য বেছে নিন:", practice_options)
     
@@ -232,8 +234,3 @@ with tab4:
                 st.success(f"প্রশ্ন {i+1}: সঠিক উত্তর! ({q['answer']})")
             else:
                 st.error(f"প্রশ্ন {i+1}: ভুল হয়েছে। সঠিক উত্তর: **{q['answer']}**")
-            st.caption(f"ব্যাখ্যা: {q['explanation']}")
-            
-        st.info(f"আপনার মোট স্কোর: {total} এর মধ্যে {score}")
-        if score == total:
-            st.balloons()
