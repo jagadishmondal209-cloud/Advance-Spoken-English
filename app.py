@@ -7,9 +7,19 @@ import os
 
 # পেজ কনফিগারেশন (এটিই মোবাইল ইনস্টল আইকন হিসেবে কাজ করবে)
 st.set_page_config(
-    page_title="AI Spoken English Master", 
+    page_title="Advance Spoken English Master", 
     page_icon="logo.jpg" if os.path.exists("logo.jpg") else "🗣️", 
     layout="centered"
+)
+import streamlit.components.v1 as components
+
+# মোবাইল হোম স্ক্রিন আইকন হিসেবে logo.jpg সেট করা
+st.markdown(
+    """
+    <link rel="apple-touch-icon" href="app/static/logo.jpg">
+    <link rel="icon" type="image/jpeg" href="app/static/logo.jpg">
+    """,
+    unsafe_allow_html=True
 )
 
 # লোগো এবং টাইটেল প্রদর্শন
