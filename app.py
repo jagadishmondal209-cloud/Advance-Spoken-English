@@ -2,7 +2,6 @@ import streamlit as st
 import google.generativeai as genai
 from gtts import gTTS
 import io
-import difflib
 
 # পেজ কনফিগারেশন
 st.set_page_config(page_title="AI Spoken English Tutor", page_icon="🗣️", layout="centered")
@@ -10,11 +9,8 @@ st.set_page_config(page_title="AI Spoken English Tutor", page_icon="🗣️", la
 st.title("🗣️ AI Spoken English Master")
 st.caption("আপনার ব্যক্তিগত ইংরেজি শেখার স্মার্ট সহকারী")
 
-# সাইডবারে API Key নেওয়ার ব্যবস্থা
-with st.sidebar:
-    st.header("⚙️ সেটিংস")
-    api_key = st.text_input("আপনার Gemini API Key দিন:", type="password")
-    st.info("AI টিউটর ফিচারটি ব্যবহার করতে Google AI Studio থেকে ফ্রি API Key নিয়ে এখানে বসান।")
+# Streamlit Secrets থেকে স্থায়ীভাবে API Key লোড করা
+api_key = st.secrets.get("GEMINI_API_KEY", "")
 
 # টেক্সট থেকে অডিও তৈরির ফাংশন
 def text_to_speech(text):
@@ -67,7 +63,6 @@ with tab2:
     )
     st.info(f"নিচের বাক্যটি স্পষ্টভাবে বলুন: **{target_sentence}**")
     
-    # অডিও রেকর্ড ইনপুট (Streamlit বিল্ট-ইন ফিচার)
     audio_value = st.audio_input("মাইক্রোফোন বাটনে ক্লিক করে কথা বলুন")
     
     if audio_value:
@@ -77,8 +72,6 @@ with tab2:
                 try:
                     genai.configure(api_key=api_key)
                     model = genai.GenerativeModel("gemini-1.5-flash")
-                    
-                    # অডিও ফাইল থেকে টেক্সট ও ফিডব্যাক নেওয়া
                     audio_bytes = audio_value.read()
                     response = model.generate_content([
                         f"Listen to this audio. The user is trying to say: '{target_sentence}'. "
@@ -92,7 +85,7 @@ with tab2:
                 except Exception as e:
                     st.error(f"সমস্যা হয়েছে: {e}")
         else:
-            st.warning("ভয়েস চেক করার জন্য বামপাশের সাইডবারে আপনার Gemini API Key দিন।")
+            st.error("API Key সেট করা নেই। Streamlit Secrets চেক করুন।")
 
 # --- ট্যাব ৩: AI টিউটরের সাথে চ্যাট ---
 with tab3:
@@ -129,7 +122,7 @@ with tab3:
             except Exception as e:
                 st.error(f"API সমস্যা: {e}")
         else:
-            st.warning("চ্যাট করার জন্য সাইডবারে আপনার Gemini API Key দিন।")
+            st.error("API Key সেট করা নেই। Streamlit Secrets চেক করুন।")
 
 # --- ট্যাব ৪: গ্রামার ও ভোকাবুলারি কুইজ ---
 with tab4:
