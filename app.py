@@ -5,13 +5,12 @@ import io
 import json
 import os
 
-# পেজ কনফিগারেশন (এটিই মোবাইল ইনস্টল আইকন হিসেবে কাজ করবে)
+# পেজ কনফিগারেশন
 st.set_page_config(
     page_title="Advance Spoken English Master", 
     page_icon="logo.jpg" if os.path.exists("logo.jpg") else "🗣️", 
     layout="centered"
 )
-import streamlit.components.v1 as components
 
 # মোবাইল হোম স্ক্রিন আইকন হিসেবে logo.jpg সেট করা
 st.markdown(
@@ -22,13 +21,13 @@ st.markdown(
     unsafe_allow_html=True
 )
 
-# লোগো এবং টাইটেল প্রদর্শন
+# লোগো এবং নতুন হেডিং প্রদর্শন
 col_logo, col_title = st.columns([1, 4])
 with col_logo:
     if os.path.exists("logo.jpg"):
         st.image("logo.jpg", width=90)
 with col_title:
-    st.title("AI Spoken English Master")
+    st.title("Advance Spoken English Master")
     st.caption("আপনার ব্যক্তিগত ইংরেজি শেখার স্মার্ট সহকারী")
 
 # Streamlit Secrets থেকে স্থায়ীভাবে API Key লোড করা
@@ -241,6 +240,3 @@ with tab4:
         for i, q in enumerate(st.session_state.quiz_data):
             if user_answers[i] == q["answer"]:
                 score += 1
-                st.success(f"প্রশ্ন {i+1}: সঠিক উত্তর! ({q['answer']})")
-            else:
-                st.error(f"প্রশ্ন {i+1}: ভুল হয়েছে। সঠিক উত্তর: **{q['answer']}**")
